@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive, token-driven component library for Brew & Crumb coffee and bakery.">
+  <title>Brew &amp; Crumb — Design System &amp; Component Library</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <script src="components.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Project navigation">
+      <a class="brand-lockup" href="#top" aria-label="Brew and Crumb home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 10h1a3 3 0 1 1 0 6h-2M7 3v2m4-2v2m4-2v2"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Brew &amp; Crumb</span>
+          <span class="brand-note">Design system · v1.0</span>
+        </span>
+      </a>
+
+      <nav aria-label="Design system sections">
+        <p class="nav-label">Components</p>
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#button"><span class="nav-index">01</span> Button</a></li>
+          <li><a class="nav-link" href="#icon"><span class="nav-index">02</span> Icon</a></li>
+          <li><a class="nav-link" href="#picture"><span class="nav-index">03</span> Picture</a></li>
+          <li><a class="nav-link" href="#menu-card"><span class="nav-index">04</span> Menu Card</a></li>
+          <li><a class="nav-link" href="#item-status"><span class="nav-index">05</span> Item Status</a></li>
+        </ul>
+        <p class="nav-label nav-explore">Explore</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#design-tokens"><span class="nav-index">06</span> Design Tokens</a></li>
+          <li><a class="nav-link" href="#try-it-out"><span class="nav-index">07</span> Try It Out</a></li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-note">Made for slow mornings, good coffee, and thoughtful interfaces.</p>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">VEFSKÓLINN · COMPONENT LIBRARY</p>
+          <h1 class="page-title">A warmer kind of system.</h1>
+          <p class="page-intro">A modular, token-driven UI for Brew &amp; Crumb. Change a shared token once and see it flow through every reusable component.</p>
+        </div>
+        <div class="theme-panel" aria-label="Global design token controls">
+          <label class="field" for="theme-select">
+            Theme
+            <select id="theme-select">
+              <option value="brew">Brew &amp; Crumb</option>
+              <option value="matcha">Matcha morning</option>
+              <option value="berry">Berry season</option>
+            </select>
+          </label>
+          <label class="field" for="radius-select">
+            Component radius
+            <select id="radius-select">
+              <option value="6px">Crisp · 6px</option>
+              <option value="10px" selected>Soft · 10px</option>
+              <option value="18px">Extra soft · 18px</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow hero-eyebrow">TOKENS · ABSTRACTION · COMPOSITION</p>
+          <h2 id="hero-title">Good things are better when shared.</h2>
+          <p>Explore the pieces behind a cozy neighborhood cafe: reusable controls, accessible illustrations, and a tiny ordering experience assembled from the same components.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span>☕</span><span>🥐</span></div>
+      </section>
+
+      <section class="section" id="button" aria-labelledby="button-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 · ACTION</p>
+            <h2 id="button-title">Button</h2>
+            <p>Four visual variants, three sizes, optional coffee icon, and a disabled state.</p>
+          </div>
+          <span class="component-tag">Primitive</span>
+        </div>
+        <div class="workbench">
+          <div class="workbench-top">
+            <div class="preview-pane">
+              <p class="pane-heading">Live preview</p>
+              <div class="preview-stage" id="button-preview" aria-live="polite"></div>
+            </div>
+            <div class="controls-pane">
+              <p class="pane-heading">Try the props</p>
+              <label class="field" for="btn-variant">Variant
+                <select id="btn-variant">
+                  <option value="primary">Primary</option>
+                  <option value="secondary">Secondary</option>
+                  <option value="outline">Outline</option>
+                  <option value="ghost">Ghost</option>
+                </select>
+              </label>
+              <label class="field" for="btn-size">Size
+                <select id="btn-size">
+                  <option value="sm">Small · sm</option>
+                  <option value="md" selected>Medium · md</option>
+                  <option value="lg">Large · lg</option>
+                </select>
+              </label>
+              <label class="field" for="btn-label">Label
+                <input type="text" id="btn-label" value="Order Latte">
+              </label>
+              <label class="check-field"><input type="checkbox" id="btn-icon" checked> Show coffee icon</label>
+              <label class="check-field"><input type="checkbox" id="btn-disabled"> Disabled</label>
+              <button type="button" class="reset-button" id="button-reset">Reset</button>
+            </div>
+          </div>
+          <div class="code-pane"><span class="code-label">Current usage</span><pre id="button-code"></pre></div>
+        </div>
+      </section>
+
+      <section class="section" id="icon" aria-labelledby="icon-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 · DETAIL</p>
+            <h2 id="icon-title">Icon</h2>
+            <p>A small SVG icon set with adjustable size and color. Choose an icon from the preview chips.</p>
+          </div>
+          <span class="component-tag">Primitive</span>
+        </div>
+        <div class="workbench">
+          <div class="workbench-top">
+            <div class="preview-pane">
+              <p class="pane-heading">Live preview &amp; icon set</p>
+              <div class="preview-stage preview-stage--stack">
+                <div id="icon-preview" aria-live="polite"></div>
+                <div class="icon-gallery" id="icon-gallery" aria-label="Choose an icon"></div>
+              </div>
+            </div>
+            <div class="controls-pane">
+              <p class="pane-heading">Try the props</p>
+              <label class="field" for="icon-name">Icon name
+                <select id="icon-name">
+                  <option value="coffee">Coffee</option>
+                  <option value="heart">Heart</option>
+                  <option value="star">Star</option>
+                  <option value="clock">Clock</option>
+                  <option value="check">Check</option>
+                </select>
+              </label>
+              <label class="field" for="icon-size">Size
+                <select id="icon-size">
+                  <option value="24">24px</option>
+                  <option value="40" selected>40px</option>
+                  <option value="56">56px</option>
+                </select>
+              </label>
+              <label class="field" for="icon-color">Color
+                <select id="icon-color">
+                  <option value="var(--ink)">Espresso ink</option>
+                  <option value="var(--primary)">Roast · primary</option>
+                  <option value="var(--accent)">Caramel · accent</option>
+                  <option value="var(--success-ink)">Matcha green</option>
+                </select>
+              </label>
+              <button type="button" class="reset-button" id="icon-reset">Reset</button>
+            </div>
+          </div>
+          <div class="code-pane"><span class="code-label">Current usage</span><pre id="icon-code"></pre></div>
+        </div>
+      </section>
+
+      <section class="section" id="picture" aria-labelledby="picture-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 · STORYTELLING</p>
+            <h2 id="picture-title">Picture</h2>
+            <p>Offline-ready SVG artwork with plain, caption, and overlay modes. Inspect the accessible alt text or test its fallback.</p>
+          </div>
+          <span class="component-tag">Primitive</span>
+        </div>
+        <div class="workbench">
+          <div class="workbench-top">
+            <div class="preview-pane">
+              <p class="pane-heading">Live preview</p>
+              <div class="preview-stage" id="picture-preview" aria-live="polite"></div>
+            </div>
+            <div class="controls-pane">
+              <p class="pane-heading">Try the props</p>
+              <label class="field" for="picture-variant">Variant
+                <select id="picture-variant">
+                  <option value="plain">Plain · no text</option>
+                  <option value="caption" selected>Caption · below</option>
+                  <option value="overlay">Overlay · on image</option>
+                </select>
+              </label>
+              <label class="field" for="picture-photo">Illustration
+                <select id="picture-photo">
+                  <option value="latte">Latte art</option>
+                  <option value="croissant">Butter croissant</option>
+                </select>
+              </label>
+              <label class="field" for="picture-text">Picture text
+                <input type="text" id="picture-text" value="Freshly poured oat flat white">
+              </label>
+              <label class="field" for="picture-alt">Alt text
+                <input type="text" id="picture-alt" value="A creamy latte with leaf-shaped foam art in a ceramic cup">
+              </label>
+              <label class="check-field"><input type="checkbox" id="picture-show-alt" checked> Show alt attribute inspector</label>
+              <label class="check-field"><input type="checkbox" id="picture-broken"> Simulate broken image</label>
+              <button type="button" class="reset-button" id="picture-reset">Reset</button>
+            </div>
+          </div>
+          <div class="code-pane"><span class="code-label">Current usage</span><pre id="picture-code"></pre></div>
+        </div>
+      </section>
+
+      <section class="section" id="menu-card" aria-labelledby="menu-card-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">04 · COMPOSITION</p>
+            <h2 id="menu-card-title">Menu Card</h2>
+            <p>A cafe menu card composes an icon and item status with editable content and a popular highlight.</p>
+          </div>
+          <span class="component-tag">Custom component</span>
+        </div>
+        <div class="workbench">
+          <div class="workbench-top">
+            <div class="preview-pane">
+              <p class="pane-heading">Live preview</p>
+              <div class="preview-stage" id="card-preview" aria-live="polite"></div>
+            </div>
+            <div class="controls-pane">
+              <p class="pane-heading">Try the props</p>
+              <label class="field" for="card-title">Title
+                <input type="text" id="card-title" value="Cardamom Bun">
+              </label>
+              <label class="field" for="card-description">Description
+                <input type="text" id="card-description" value="Baked this morning, with fragrant cardamom and pearl sugar.">
+              </label>
+              <label class="field" for="card-icon">Icon
+                <select id="card-icon">
+                  <option value="star">Star</option>
+                  <option value="coffee">Coffee</option>
+                  <option value="heart">Heart</option>
+                  <option value="clock">Clock</option>
+                </select>
+              </label>
+              <label class="check-field"><input type="checkbox" id="card-popular" checked> Popular highlight</label>
+              <button type="button" class="reset-button" id="card-reset">Reset</button>
+            </div>
+          </div>
+          <div class="code-pane"><span class="code-label">Current usage</span><pre id="card-code"></pre></div>
+        </div>
+      </section>
+
+      <section class="section" id="item-status" aria-labelledby="item-status-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">05 · FEEDBACK</p>
+            <h2 id="item-status-title">Item Status</h2>
+            <p>A semantic status badge communicates what is available, fresh, or sold out.</p>
+          </div>
+          <span class="component-tag">Custom component</span>
+        </div>
+        <div class="workbench">
+          <div class="workbench-top">
+            <div class="preview-pane">
+              <p class="pane-heading">Live preview</p>
+              <div class="preview-stage" id="status-preview" aria-live="polite"></div>
+            </div>
+            <div class="controls-pane">
+              <p class="pane-heading">Try the props</p>
+              <label class="field" for="status-variant">Status
+                <select id="status-variant">
+                  <option value="available">Available</option>
+                  <option value="fresh">Fresh</option>
+                  <option value="sold-out">Sold out</option>
+                </select>
+              </label>
+              <label class="field" for="status-label">Label
+                <input type="text" id="status-label" value="Available now">
+              </label>
+              <button type="button" class="reset-button" id="status-reset">Reset</button>
+            </div>
+          </div>
+          <div class="code-pane"><span class="code-label">Current usage</span><pre id="status-code"></pre></div>
+        </div>
+      </section>
+
+      <section class="section" id="design-tokens" aria-labelledby="tokens-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">06 · SINGLE SOURCE OF TRUTH</p>
+            <h2 id="tokens-title">Design Tokens</h2>
+            <p>Shared CSS custom properties describe the palette and type system. Use the global controls above to see them theme the whole page.</p>
+          </div>
+          <span class="component-tag">Foundation</span>
+        </div>
+        <div class="token-grid">
+          <article class="token-card">
+            <div class="token-swatch token-swatch--bg"></div>
+            <h3 class="token-name">Warm cream · <code>--bg</code></h3>
+            <code class="token-value" id="token-value-bg"></code>
+          </article>
+          <article class="token-card">
+            <div class="token-swatch token-swatch--primary"></div>
+            <h3 class="token-name">Dark roast · <code>--primary</code></h3>
+            <code class="token-value" id="token-value-primary"></code>
+          </article>
+          <article class="token-card">
+            <div class="token-swatch token-swatch--secondary"></div>
+            <h3 class="token-name">Oat milk · <code>--secondary</code></h3>
+            <code class="token-value" id="token-value-secondary"></code>
+          </article>
+          <article class="token-card">
+            <div class="token-swatch token-swatch--accent"></div>
+            <h3 class="token-name">Caramel · <code>--accent</code></h3>
+            <code class="token-value" id="token-value-accent"></code>
+          </article>
+          <article class="token-card">
+            <div class="token-swatch token-swatch--display">Aa</div>
+            <h3 class="token-name">Display typography</h3>
+            <code class="token-value">--font-display · Georgia</code>
+          </article>
+          <article class="token-card">
+            <div class="token-swatch token-swatch--sans">Aa</div>
+            <h3 class="token-name">Interface typography</h3>
+            <code class="token-value">--font-sans · system stack</code>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="try-it-out" aria-labelledby="demo-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">07 · PUT IT TOGETHER</p>
+            <h2 id="demo-title">Try It Out · Order from Brew &amp; Crumb</h2>
+            <p>A miniature cafe flow composed from the same five reusable components. Pick a menu item, update its status, preview its picture, and add it to your order.</p>
+          </div>
+          <span class="component-tag">Live demo</span>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-panel">
+            <h3>Today's little menu</h3>
+            <div class="demo-menu" id="demo-menu" aria-label="Choose a menu item"></div>
+            <div class="demo-preview-grid">
+              <div id="demo-picture" aria-live="polite"></div>
+              <div id="demo-card" aria-live="polite"></div>
+            </div>
+            <div class="demo-controls">
+              <label class="field" for="demo-status">Update selected item status
+                <select id="demo-status">
+                  <option value="available">Available</option>
+                  <option value="fresh">Fresh from the oven</option>
+                  <option value="sold-out">Sold out</option>
+                </select>
+              </label>
+              <label class="field" for="demo-picture-variant">Picture style
+                <select id="demo-picture-variant">
+                  <option value="plain">Plain · no text</option>
+                  <option value="caption" selected>Caption</option>
+                  <option value="overlay">Overlay</option>
+                </select>
+              </label>
+              <div id="demo-actions">
+                <button type="button" class="ui-btn ui-btn--primary ui-btn--md" id="demo-add">Add to order</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="demo-panel order-summary" aria-labelledby="order-title">
+            <h3 id="order-title">Your order <span>(<span id="order-count">0</span>)</span></h3>
+            <ul class="order-list" id="order-list" aria-live="polite"><li class="empty-order">Your order is empty. Choose a fresh favourite to get started.</li></ul>
+            <div class="order-total"><span>Total</span><span id="order-total">$0.00</span></div>
+            <button type="button" class="reset-button" id="order-clear">Clear order</button>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Brew &amp; Crumb · A Vefskólinn design system assignment · Built with reusable parts and a little extra foam.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
